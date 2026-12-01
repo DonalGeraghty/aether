@@ -18,7 +18,7 @@ function HabitApp({ user, logout, offline }) {
     {page === 'account' ? <AccountPage onBack={() => navigate('today')} onViewPlan={() => navigate('today')} offline={offline}>
       <section className="habit-account-settings"><p className="eyebrow">Calendar · daily boundaries</p><h2>Your timezone.</h2><p>Habits and streaks follow {store.state.timezone || 'your account timezone'}.</p>
         <form onSubmit={async (event) => { event.preventDefault(); setSettingsMessage(''); try { await store.mutate('/api/habits/settings', 'PUT', { timezone }); setSettingsMessage('Timezone saved.') } catch (failure) { setSettingsMessage(failure.message) } }}><label htmlFor="habit-timezone">Timezone</label><input id="habit-timezone" list="habit-timezones" required value={timezone} placeholder={store.state.timezone || 'Europe/Dublin'} onChange={(event) => setTimezone(event.target.value)} /><datalist id="habit-timezones">{(Intl.supportedValuesOf?.('timeZone') || ['UTC', 'Europe/Dublin']).map((zone) => <option key={zone} value={zone} />)}</datalist><button type="submit" className="primary-button" disabled={store.busy || store.loading}>Save timezone</button><span role="status">{settingsMessage}</span></form>
-      </section></AccountPage> : <HabitTracker page={page} store={store} onPage={navigate} demo={import.meta.env.DEV && user.isDemo} onUnauthorized={logout} />}
+      </section></AccountPage> : <HabitTracker page={page} store={store} onPage={navigate} />}
     <Dock page={page} onChange={navigate} onLogout={logout} />
   </div>
 }
