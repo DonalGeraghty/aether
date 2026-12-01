@@ -4,7 +4,6 @@ const items = [
   { id: 'today', label: 'Today', icon: 'today' },
   { id: 'habits', label: 'Habits', icon: 'check' },
   { id: 'calendar', label: 'Calendar', icon: 'history' },
-  { id: 'assistant', label: 'Assistant', icon: 'sparkles' },
   { id: 'account', label: 'Account', icon: 'account' },
 ]
 

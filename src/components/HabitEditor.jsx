@@ -5,8 +5,8 @@ import HabitIconPicker from './HabitIconPicker.jsx'
 export default function HabitEditor({ habit, categories, groups, today, busy, onSave, onClose }) {
   const [draft, setDraft] = useState(() => ({ name: habit?.name || '', description: habit?.description || '',
     icon: habit?.icon || 'check', colour: habit?.colour || HABIT_COLOURS[0], days: habit?.days || [0, 1, 2, 3, 4, 5, 6],
-    category: habit?.category || categories.find((item) => item.id === habit?.category_id)?.name || '',
-    group: habit?.group || groups.find((item) => item.id === habit?.group_id)?.name || '', start_date: habit?.start_date || today }))
+    category: categories.find((item) => item.id === habit?.category_id)?.name || '',
+    group: groups.find((item) => item.id === habit?.group_id)?.name || '', start_date: habit?.start_date || today }))
   const [error, setError] = useState('')
   const change = (key, value) => setDraft((current) => ({ ...current, [key]: value }))
   return (

@@ -81,11 +81,6 @@
 .habit-stats div { display: grid; gap: .5rem; }
 .habit-stats span { color: var(--muted); font-size: .7rem; }
 .habit-stats strong { font-family: 'DM Mono', monospace; font-size: 1.5rem; font-weight: 400; }
-.habit-ai-drafts { display: grid; gap: 1rem; margin-top: 2rem; }
-.habit-ai-draft { padding: 1.5rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
-.habit-ai-draft h2 { font-size: 1.3rem; font-weight: 500; }
-.habit-ai-draft > p { color: var(--muted); font-size: .85rem; line-height: 1.6; }
-.habit-ai-draft > div { display: flex; align-items: center; gap: 1.5rem; }
 .habit-colours { flex-wrap: wrap; }
 .habit-icon-picker { min-width: 0; }
 .habit-icon-field-label { display: block; margin-bottom: .5rem; color: var(--soft); font-size: .75rem; }
